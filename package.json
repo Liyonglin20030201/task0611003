@@ -1,0 +1,20 @@
+{
+  "name": "pipeline-inspector",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:client": "cd client && npx vite",
+    "dev:server": "cd server && npx tsx watch src/index.ts",
+    "build:client": "cd client && npx vite build",
+    "build:server": "cd server && npx tsc",
+    "build": "npm run build:client && npm run build:server",
+    "db:migrate": "cd server && npx knex migrate:latest",
+    "db:seed": "cd server && npx knex seed:run",
+    "test": "npx vitest run --config vitest.config.ts",
+    "lint": "eslint . --ext .ts,.vue",
+    "install:all": "cd packages/shared && npm install && cd ../../server && npm install && cd ../client && npm install"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}
